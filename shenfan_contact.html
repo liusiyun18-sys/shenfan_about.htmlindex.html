@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>联系我们 · 神仙外企</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a1a;
+  --ink-mid:#555;
+  --ink-light:#888;
+  --ink-faint:#c0bfbc;
+  --accent:#1a3a5c;
+  --accent-bg:#e8eff7;
+  --border:rgba(0,0,0,0.09);
+  --bg:#f7f6f3;
+  --white:#ffffff;
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  max-width:480px;
+  margin:0 auto;
+  padding:40px 24px 56px;
+}
+
+/* HEADER */
+.sec-header{text-align:center;margin-bottom:32px}
+.sec-line{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-line::before,.sec-line::after{content:'';flex:1;height:0.5px;background:var(--ink-faint)}
+.sec-line span{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap}
+.sec-zh{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;margin-bottom:5px}
+.sec-en{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ACCORDION */
+.acc-items{display:flex;flex-direction:column;border-top:0.5px solid var(--border)}
+.acc-item{border-bottom:0.5px solid var(--border);overflow:hidden}
+.acc-trigger{
+  display:flex;align-items:center;gap:14px;
+  padding:22px 0;cursor:pointer;user-select:none;
+  background:transparent;border:none;width:100%;text-align:left;
+}
+.acc-trigger:focus{outline:none}
+.acc-index{font-family:'Playfair Display',serif;font-size:13px;color:var(--ink-faint);min-width:22px}
+.acc-main{flex:1}
+.acc-en{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:3px}
+.acc-zh{font-size:17px;font-weight:500;color:var(--ink);letter-spacing:-0.2px}
+.acc-arrow{
+  font-size:22px;font-weight:300;color:var(--ink-faint);
+  transition:transform 0.3s ease,color 0.2s;
+  line-height:1;font-family:'DM Sans',sans-serif;
+}
+.acc-item.open .acc-arrow{transform:rotate(45deg);color:var(--accent)}
+
+.acc-panel{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1)}
+.acc-item.open .acc-panel{max-height:320px}
+
+.panel-inner{padding:0 0 26px}
+.panel-divider{height:0.5px;background:var(--border);margin-bottom:20px}
+.panel-content{display:flex;gap:20px;align-items:flex-start}
+
+/* QR */
+.qr-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0}
+.qr-box{
+  width:96px;height:96px;
+  border:1.5px dashed var(--ink-faint);
+  border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background:var(--white);
+  overflow:hidden;
+}
+.qr-box svg{width:28px;height:28px;stroke:var(--ink-faint);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.qr-hint{font-size:8px;color:var(--ink-faint);letter-spacing:0.06em;text-align:center}
+.qr-caption{font-size:10px;color:var(--ink-light);text-align:center;letter-spacing:0.04em}
+
+/* TEXT */
+.text-col{flex:1;display:flex;flex-direction:column;gap:9px;padding-top:2px}
+.text-tag{
+  display:inline-block;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-bg);
+  padding:3px 10px;border-radius:20px;width:fit-content;
+}
+.text-body{font-size:12px;color:var(--ink-mid);line-height:1.8}
+.text-body strong{color:var(--ink);font-weight:500}
+
+/* FOOTER */
+.footer-rule{height:1px;background:var(--ink);margin:32px 0 0}
+.footer{padding:22px 0 0;text-align:center}
+.footer-en{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.footer-text{font-family:'Playfair Display',serif;font-size:18px;line-height:1.5;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="sec-header">
+    <div class="sec-line"><span>07 · Contact Us</span></div>
+    <div class="sec-zh">联系我们</div>
+    <div class="sec-en">We're always here</div>
+  </div>
+
+  <div class="acc-items">
+
+    <!-- 01 创始人直达 -->
+    <div class="acc-item" id="a1">
+      <button class="acc-trigger" onclick="toggle('a1')" aria-expanded="false">
+        <span class="acc-index">01</span>
+        <div class="acc-main">
+          <div class="acc-en">Founder · Direct</div>
+          <div class="acc-zh">创始人直达</div>
+        </div>
+        <span class="acc-arrow">+</span>
+      </button>
+      <div class="acc-panel">
+        <div class="panel-inner">
+          <div class="panel-divider"></div>
+          <div class="panel-content">
+            <div class="qr-col">
+              <!-- 替换二维码：删除 <div class="qr-box">...</div>，换成下方注释的 img 标签 -->
+              <!-- <img src="你的图片路径.jpg" style="width:96px;height:96px;border-radius:8px;object-fit:cover"> -->
+              <div class="qr-box">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17" cy="17" r="1" fill="currentColor" stroke="none"/><line x1="14" y1="21" x2="14" y2="17"/><line x1="21" y1="14" x2="17" y2="14"/><line x1="21" y1="21" x2="21" y2="17"/><line x1="17" y1="21" x2="21" y2="21"/></svg>
+                <span class="qr-hint">替换二维码</span>
+              </div>
+              <div class="qr-caption">扫码联系 Ben</div>
+            </div>
+            <div class="text-col">
+              <span class="text-tag">资源战略</span>
+              <p class="text-body">扫码添加创始人，备注 <strong>「咨询 + 你的方向」</strong>，获取一对一职业建议。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 领取资源 -->
+    <div class="acc-item" id="a2">
+      <button class="acc-trigger" onclick="toggle('a2')" aria-expanded="false">
+        <span class="acc-index">02</span>
+        <div class="acc-main">
+          <div class="acc-en">Private Channel · Resources</div>
+          <div class="acc-zh">领取资源</div>
+        </div>
+        <span class="acc-arrow">+</span>
+      </button>
+      <div class="acc-panel">
+        <div class="panel-inner">
+          <div class="panel-divider"></div>
+          <div class="panel-content">
+            <div class="qr-col">
+              <!-- <img src="你的图片路径.jpg" style="width:96px;height:96px;border-radius:8px;object-fit:cover"> -->
+              <div class="qr-box">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17" cy="17" r="1" fill="currentColor" stroke="none"/><line x1="14" y1="21" x2="14" y2="17"/><line x1="21" y1="14" x2="17" y2="14"/><line x1="21" y1="21" x2="21" y2="17"/><line x1="17" y1="21" x2="21" y2="21"/></svg>
+                <span class="qr-hint">替换二维码</span>
+              </div>
+              <div class="qr-caption">扫码进私域</div>
+            </div>
+            <div class="text-col">
+              <span class="text-tag">进私域领取</span>
+              <p class="text-body">备注 <strong>「资源 + 求职方向」</strong>，即可获取外企资源包及优先内推机会。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 招聘合作 -->
+    <div class="acc-item" id="a3">
+      <button class="acc-trigger" onclick="toggle('a3')" aria-expanded="false">
+        <span class="acc-index">03</span>
+        <div class="acc-main">
+          <div class="acc-en">BD · Recruitment Partnership</div>
+          <div class="acc-zh">招聘合作</div>
+        </div>
+        <span class="acc-arrow">+</span>
+      </button>
+      <div class="acc-panel">
+        <div class="panel-inner">
+          <div class="panel-divider"></div>
+          <div class="panel-content">
+            <div class="qr-col">
+              <!-- <img src="你的图片路径.jpg" style="width:96px;height:96px;border-radius:8px;object-fit:cover"> -->
+              <div class="qr-box">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17" cy="17" r="1" fill="currentColor" stroke="none"/><line x1="14" y1="21" x2="14" y2="17"/><line x1="21" y1="14" x2="17" y2="14"/><line x1="21" y1="21" x2="21" y2="17"/><line x1="17" y1="21" x2="21" y2="21"/></svg>
+                <span class="qr-hint">替换二维码</span>
+              </div>
+              <div class="qr-caption">扫码添加商务</div>
+            </div>
+            <div class="text-col">
+              <span class="text-tag">商务 BD</span>
+              <p class="text-body">雇主品牌 · 岗位发布 · 异业合作，备注 <strong>「BD + 公司名」</strong>，24h 内回复。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 产品建议 -->
+    <div class="acc-item" id="a4">
+      <button class="acc-trigger" onclick="toggle('a4')" aria-expanded="false">
+        <span class="acc-index">04</span>
+        <div class="acc-main">
+          <div class="acc-en">Product Feedback · Form</div>
+          <div class="acc-zh">产品建议</div>
+        </div>
+        <span class="acc-arrow">+</span>
+      </button>
+      <div class="acc-panel">
+        <div class="panel-inner">
+          <div class="panel-divider"></div>
+          <div class="panel-content">
+            <div class="qr-col">
+              <!-- <img src="你的图片路径.jpg" style="width:96px;height:96px;border-radius:8px;object-fit:cover"> -->
+              <div class="qr-box">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17" cy="17" r="1" fill="currentColor" stroke="none"/><line x1="14" y1="21" x2="14" y2="17"/><line x1="21" y1="14" x2="17" y2="14"/><line x1="21" y1="21" x2="21" y2="17"/><line x1="17" y1="21" x2="21" y2="21"/></svg>
+                <span class="qr-hint">替换二维码</span>
+              </div>
+              <div class="qr-caption">扫码填写表单</div>
+            </div>
+            <div class="text-col">
+              <span class="text-tag">意见反馈</span>
+              <p class="text-body">功能建议、Bug 报告、或你希望我们下一步做的事，每一条我们都认真看。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-rule"></div>
+  <div class="footer">
+    <div class="footer-en">Always here for you</div>
+    <div class="footer-text">每一个认真的问题，<br>我们都认真对待。</div>
+  </div>
+
+</div>
+
+<script>
+function toggle(id){
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+  });
+  if(!isOpen){
+    el.classList.add('open');
+    el.querySelector('.acc-trigger').setAttribute('aria-expanded', 'true');
+  }
+}
+</script>
+</body>
+</html>
